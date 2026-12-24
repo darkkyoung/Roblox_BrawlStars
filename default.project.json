@@ -1,0 +1,11 @@
+{
+  "name":"PILLAMENT Parcel Rush",
+  "tree":{
+    "$className":"DataModel",
+    "Workspace":{"$className":"Workspace","$properties":{"StreamingEnabled":false}},
+    "Lighting":{"$className":"Lighting","$properties":{"Brightness":2.45,"ClockTime":14.2,"GlobalShadows":true,"Ambient":[0.53,0.51,0.61],"OutdoorAmbient":[0.67,0.68,0.75]}},
+    "ReplicatedStorage":{"$className":"ReplicatedStorage","Rush":{"$path":"src/shared","Link":{"$className":"RemoteEvent"}}},
+    "ServerScriptService":{"$className":"ServerScriptService","Arena":{"$path":"src/server"}},
+    "StarterPlayer":{"$className":"StarterPlayer","StarterPlayerScripts":{"$className":"StarterPlayerScripts","RushClient":{"$path":"src/client"}}}
+  }
+}

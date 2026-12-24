@@ -1,0 +1,7 @@
+*.rbxl binary
+*.rbxm binary
+*.luau text eol=lf
+*.lua text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
