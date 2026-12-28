@@ -128,13 +128,13 @@ function P.create(enemy)
 	rig.bolts, rig.sparks = {}, {}
 	return rig
 end
-function P.draw(p, a, x, z, blocked)
+function P.draw(p, a, x, z, blocked, bearing)
 	local stride = math.min(1, a.speed / 16) * math.sin(a.walk)
 	local color = Color3.fromHex
 	p.cap.Color = color(a.flash > 0 and white or a.wind > 0 and "FFCD27" or p.paint)
 	p.lamp.Color = color(a.wind > 0 and "FF4F14" or a.kick > 0 and white or p.paint)
 	p.visor.Color = color(a.wind > 0 and "FF4F14" or p.enemy and "FFE7CA" or "83E8EA")
-	local root = cf(a.x, a.hp > 0 and 0 or -10, a.z) * rot(0, -a.yaw, 0)
+	local root = cf(a.x, a.hp > 0 and 0 or -10, a.z) * rot(0, -(bearing or a.yaw), 0)
 	p.base:PivotTo(root)
 	p.body:PivotTo(root * cf(0, 0.08 * math.abs(stride), a.kick * 2.25))
 	for i, leg in p.feet do
@@ -150,7 +150,7 @@ function P.draw(p, a, x, z, blocked)
 		end
 		return
 	end
-	if a.hp <= 0 then
+	if a.hp <= 0 or a.mode == 3 then
 		x, z = a.x, a.z
 	end
 	local d = math.sqrt((x - a.x) ^ 2 + (z - a.z) ^ 2)

@@ -179,6 +179,8 @@ Input.InputChanged:Connect(function(event)
 				point = nil
 				M.face(actor, actor.x + delta.X, actor.z + delta.Y)
 			end
+		elseif actor.mode == 3 then
+			M.rotate(actor, event.Delta.X * 1.8, event.Delta.Y * 1.4)
 		else
 			M.rotate(actor, -event.Delta.X * 1.7, -event.Delta.Y * 1.15)
 		end
@@ -281,7 +283,8 @@ local function frame(dt)
 		end
 	end
 	local p = applyCamera(cam)
-	P.draw(dummy, actor, duel:guide())
+	local gx, gz, kind = duel:guide()
+	P.draw(dummy, actor, gx, gz, kind, M.bearing(actor))
 	P.draw(botRig, duel.bot)
 	P.effects(dummy, duel, active and dt or 0)
 	for i, w in L.walls do
@@ -294,7 +297,8 @@ local function frame(dt)
 			row.fade = fade
 		end
 	end
-	hud.update(duel, comparing)
+	local reach = math.sqrt((gx - actor.x) ^ 2 + (gz - actor.z) ^ 2)
+	hud.update(duel, comparing, kind, reach, p.yaw)
 end
 Run:BindToRenderStep("Phase2View", Enum.RenderPriority.Camera.Value + 1, frame)
 game:GetService("ReplicatedFirst"):RemoveDefaultLoadingScreen()

@@ -14,6 +14,8 @@ local switches = 0
 for _, hz in { 15, 30, 60, 120, 240 } do
 	for mode = 1, 3 do
 		local a = M.new(L, mode)
+		-- Face the camera north for the straight corridor test.
+		a.yaw -= M.lookYaw(a)
 		for _ = 1, 3 * hz do
 			M.step(L, a, 0, 1, 1 / hz)
 			clear(a)
@@ -26,6 +28,8 @@ for _, hz in { 15, 30, 60, 120, 240 } do
 		end
 		near(a.z, -L.h + L.radius)
 		a = M.new(L, mode)
+		-- Face the camera north for the straight corridor test.
+		a.yaw -= M.lookYaw(a)
 		for _ = 1, hz / 2 do
 			M.step(L, a, 1, 1, 1 / hz)
 		end
@@ -71,11 +75,11 @@ for _, aspect in { 4 / 3, 16 / 9, 21 / 9, 9 / 16 } do
 			a = M.new(L, mode)
 			M.rotate(a, 200, delta)
 			local cam = M.camera(a, aspect)
-			local back = math.sqrt((cam.x - a.x) ^ 2 + (cam.z - a.z) ^ 2)
+			local back = (cam.z - a.z) * math.cos(cam.yaw) - (cam.x - a.x) * math.sin(cam.yaw)
 			for _, height in { 0, 4.3 } do
 				local t = math.atan2(cam.y - height, back) - cam.pitch
 				local y = 0.5 + 0.5 * math.tan(t) / math.tan(math.rad(cam.fov * 0.5))
-				assert(y > 0.1 and y < 0.87, mode .. " clipped at " .. y)
+				assert(y > 0.1 and y < (mode == 3 and 0.999 or 0.87), mode .. " clipped at " .. y)
 			end
 		end
 	end

@@ -1,4 +1,4 @@
--- A single-client practice simulation. Motion and the camera lens table are unchanged.
+-- A single-client practice simulation. All views share projectile speed, collision and damage.
 local M = if script then require(script.Parent.Motion) else require("./Motion")
 local N = if script then require(script.Parent.Pursuit) else require("./Pursuit")
 local D = {}
@@ -85,7 +85,8 @@ function D:trace(x, z, dx, dz, r, target)
 end
 function D:guide()
 	local a = self.player
-	local dx, dz = math.sin(a.yaw) * D.range, -math.cos(a.yaw) * D.range
+	local yaw = M.bearing(a)
+	local dx, dz = math.sin(yaw) * D.range, -math.cos(yaw) * D.range
 	local t, kind = self:trace(a.x, a.z, dx, dz, 0.36, self.bot)
 	return a.x + dx * t, a.z + dz * t, kind
 end
@@ -110,7 +111,8 @@ function D:fire(enemy, big)
 	if not enemy then
 		self.stats[mode].shots += 1
 	end
-	local x, z = math.sin(a.yaw), -math.cos(a.yaw)
+	local yaw = M.bearing(a)
+	local x, z = math.sin(yaw), -math.cos(yaw)
 	local speed = enemy and 41 or big and 80 or 62
 	table.insert(self.shots, {
 		x = a.x,

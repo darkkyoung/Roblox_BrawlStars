@@ -31,6 +31,57 @@ local function label(parent, caption, offset, w, h, size, color)
 	g.TextColor3 = rgb(color or snow)
 	return g
 end
+-- Safe-area insets must not move the crosshair away from the camera ray.
+local function makeSight(gui)
+	local layer = Instance.new("ScreenGui")
+	layer.Name = "ShoulderSight"
+	layer.ResetOnSpawn = false
+	layer.ScreenInsets = Enum.ScreenInsets.None
+	layer.DisplayOrder = 7
+	layer.Enabled = false
+	layer.Parent = gui
+	local center = ui("Frame", layer, nil, 0, 0)
+	center.Position = UDim2.fromScale(0.5, 0.5)
+	local bars = {}
+	local function segment(parent, x, y, w, h)
+		local b = ui("Frame", parent, "102435", w + 2, h + 2, 2)
+		b.Position = xy(x, y)
+		b.AnchorPoint = anchor(0.5, 0.5)
+		local fill = ui("Frame", b, snow, w, h, 2)
+		fill.Position = xy(1, 1)
+		return b, fill
+	end
+	local _, dot = segment(center, 0, 0, 4, 4)
+	local marks = {}
+	for i, d in { { 1, 0 }, { 0, 1 }, { -1, 0 }, { 0, -1 } } do
+		local b, fill = segment(center, 0, 0, 2 + 6 * math.abs(d[1]), 2 + 6 * math.abs(d[2]))
+		bars[i] = { b, fill, d }
+		local mark, stroke = segment(center, d[1] * 16, d[2] * 16, 2, 8)
+		mark.Rotation = 45 + (i - 1) * 90
+		stroke.BackgroundColor3 = rgb("FFDF75")
+		marks[i] = mark
+	end
+	local warning = label(center, "총구 막힘", 0, 108, 22, 14, "FFB362")
+	warning.Position = xy(-54, 23)
+	warning.TextStrokeTransparency = 0.12
+	local function update(enabled, a, kind, reach, hit)
+		layer.Enabled = enabled
+		if not enabled then
+			return
+		end
+		local close = kind == "wall" and reach < 5
+		local tint = rgb(if close then "FFA149" elseif kind == "hit" then mint else snow)
+		dot.BackgroundColor3 = tint
+		warning.Visible = close
+		for i, b in bars do
+			local r = 10 + math.floor(a.kick * 34 + 0.5)
+			b[1].Position = xy(r * b[3][1], r * b[3][2])
+			b[2].BackgroundColor3 = tint
+			marks[i].Visible = hit > 0
+		end
+	end
+	return layer, update
+end
 function Panel.create(gui, touch, names, selectView, reset, compare, erase, special)
 	local screen = Instance.new("ScreenGui")
 	screen.Name = "Controls"
@@ -40,6 +91,7 @@ function Panel.create(gui, touch, names, selectView, reset, compare, erase, spec
 	screen.DisplayOrder = 8
 	screen.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	screen.Parent = gui
+	local sight, updateSight = makeSight(gui)
 	local safe = ui("Frame", screen, nil, 0, 0)
 	safe.Size = UDim2.fromScale(1, 1)
 	local panel = ui("Frame", safe, dark, 650, 54, 15)
@@ -190,9 +242,17 @@ function Panel.create(gui, touch, names, selectView, reset, compare, erase, spec
 		plate = plate,
 		thumb = thumb,
 		safe = safe,
-		update = function(duel, comparing)
+		sight = sight,
+		update = function(duel, comparing, kind, reach, lookYaw)
 			local a, b = duel.player, duel.bot
 			local mode = a.mode
+			updateSight(
+				mode == 3 and not comparing and screen.Enabled and a.hp > 0 and duel.phase ~= "ko",
+				a,
+				kind,
+				reach,
+				duel.hitmark
+			)
 			for i, control in controls do
 				control.BackgroundColor3 = rgb(i == mode and mint or "263D50")
 				control.TextColor3 = rgb(i == mode and dark or snow)
@@ -235,9 +295,12 @@ function Panel.create(gui, touch, names, selectView, reset, compare, erase, spec
 			pulse.BackgroundColor3 = rgb(a.energy >= 100 and "FFE494" or "304D64")
 			pulse.TextColor3 = rgb(a.energy >= 100 and dark or snow)
 			local dx, dz = b.x - a.x, b.z - a.z
-			local angle = math.atan2(dx, -dz) - a.yaw
+			local angle = math.atan2(dx, -dz) - lookYaw
 			local behind = mode ~= 1 and math.cos(angle) < 0.5
-			if duel.phase == "ready" then
+			if duel.phase == "ready" and mode == 3 then
+				hint.Text = touch and "오른쪽 드래그로 중앙 조준 및 연사    ·    왼쪽 이동"
+					or "마우스 중앙 조준     WASD 이동     좌클릭 연사     E 펄스     B 기록"
+			elseif duel.phase == "ready" then
 				hint.Text = touch and "왼쪽으로 이동하거나 오른쪽을 눌러 발사하면 시작"
 					or "WASD 이동 또는 좌클릭 발사로 시작     ·     V 시점 전환     B 기록"
 			elseif behind and duel.phase == "live" then

@@ -1,8 +1,16 @@
 # PILLAMENT · Parcel Rush
 
+## Phase 2 · 어깨 너머 조준 v0.3.1
+
+**[ParcelRush-Phase2-v0.3.1.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase2-v0.3.1.rbxl)** · [전후 구도 비교](phase2/previews/Shoulder-v0.3.1.jpg) · [현재 조작법](phase2/README.md)
+
+Studio에서 **F5 → 3**을 누르세요. 일반 3인칭을 오른쪽 어깨 시점으로 바꿨습니다. 화면 중앙에 봇을 두고 A와 D로 이동하며 좌클릭으로 발사해 보세요. 1번 탑다운과 2번 높은 3인칭은 그대로입니다.
+
+---
+
 ## Phase 2 · 봇 1대1 전투 v0.3
 
-**[ParcelRush-Phase2-v0.3.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase2-v0.3.rbxl)** · [조작법과 시점 비교 방법](phase2/README.md)
+**[ParcelRush-Phase2-v0.3.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase2-v0.3.rbxl)** · [조작법과 시점 비교 방법](https://github.com/darkkyoung/Roblox_BrawlStars/blob/6940163a75c5162e32ac62557cb17349b10e9e7a/phase2/README.md)
 
 Roblox Studio에서 **Play (F5)** 를 누르세요. WASD로 이동하고 좌클릭으로 연사합니다. E는 충전식 펄스입니다. 전투 중 1·2·3 또는 V로 시점을 바꾸고, R로 같은 조건에서 다시 시작하세요. B를 누르면 전투가 멈추고 시점별 명중률과 피해량을 비교할 수 있습니다.
 

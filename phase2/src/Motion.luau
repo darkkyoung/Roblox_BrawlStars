@@ -2,10 +2,15 @@
 local M = {}
 local abs, sqrt, sin, cos, clamp = math.abs, math.sqrt, math.sin, math.cos, math.clamp
 local rad = math.rad
+-- The shoulder boom sits in the image plane. The neutral crosshair
+-- intersects the original horizontal fire line at the opening duel range.
+local shoulder, lift, zero = 2.05, 2.0, 14
+local toe = math.asin(shoulder / zero)
+local neutral = math.deg(math.asin(lift / (zero * cos(toe))))
 local lenses = {
 	{ name = "탑다운", angle = 83, fov = 0, min = 83, max = 83 },
 	{ name = "높은 3인칭", angle = 40, fov = 55, min = 27, max = 55, range = 28, offset = 11 },
-	{ name = "일반 3인칭", angle = 18, fov = 62, min = 5, max = 34, range = 13.3, offset = 11.5 },
+	{ name = "일반 3인칭", angle = neutral, fov = 56, min = -18, max = 58, range = 8.2 },
 }
 M.lenses = lenses
 function M.new(map, mode)
@@ -23,6 +28,7 @@ function M.new(map, mode)
 end
 function M.view(a, n)
 	if n ~= a.mode then
+		a.yaw = M.bearing(a)
 		a.mode = n
 		a.tilt = 0
 	end
@@ -32,8 +38,10 @@ function M.rotate(a, dx, dy)
 		return
 	end
 	local v = lenses[a.mode]
-	a.yaw = (a.yaw + dx * 0.004) % (math.pi * 2)
-	a.tilt = clamp(a.tilt + dy * 0.15, v.min - v.angle, v.max - v.angle)
+	local sx = if a.mode == 3 then 0.0035 else 0.004
+	local sy = if a.mode == 3 then 0.17 else 0.15
+	a.yaw = (a.yaw + dx * sx) % (math.pi * 2)
+	a.tilt = clamp(a.tilt + dy * sy, v.min - v.angle, v.max - v.angle)
 end
 function M.face(a, x, z)
 	local dx, dz = x - a.x, z - a.z
@@ -41,11 +49,25 @@ function M.face(a, x, z)
 		a.yaw = math.atan2(dx, -dz)
 	end
 end
+function M.lookYaw(a)
+	return if a.mode == 3 then a.yaw - toe else a.yaw
+end
+-- Only the distance to the horizontal battle plane affects parallax.
+-- No bot positions or target attraction are used.
+function M.bearing(a)
+	if a.mode ~= 3 or a.tilt == 0 then
+		return a.yaw
+	end
+	local pitch = rad(neutral + a.tilt)
+	local depth = clamp(lift / math.max(0.001, sin(pitch)), 2.2, 46)
+	return M.lookYaw(a) + math.atan2(shoulder, depth)
+end
 function M.axes(a)
 	if a.mode == 1 then
 		return 0, -1
 	end
-	return sin(a.yaw), -cos(a.yaw)
+	local yaw = M.lookYaw(a)
+	return sin(yaw), -cos(yaw)
 end
 local function contacts(map, a)
 	local r = map.radius
@@ -170,6 +192,13 @@ function M.camera(a, aspect)
 		cz -= shift(cz, a.h, span)
 		back, y = 111 * cos(pitch), 111 * sin(pitch)
 		fov = math.deg(2 * math.atan(span / 222))
+	elseif a.mode == 3 then
+		-- Keep the player at the same screen anchor while pitching.
+		back = v.range * cos(pitch) - lift * sin(pitch)
+		y = 2 + v.range * sin(pitch) + lift * cos(pitch)
+		cx -= w * shoulder
+		cz += u * shoulder
+		fov = v.fov
 	else
 		-- Orbit around the torso so vertical look never pushes the player off screen.
 		local orbit = pitch + rad(v.offset)
@@ -181,13 +210,23 @@ function M.camera(a, aspect)
 		y = y,
 		z = cz - w * back,
 		pitch = pitch,
-		yaw = a.mode == 1 and 0 or a.yaw,
+		yaw = a.mode == 1 and 0 or M.lookYaw(a),
 		fov = fov,
-		ground = y / math.tan(pitch) - back,
+		ground = if pitch > 0 then y / math.tan(pitch) - back else math.huge,
 	}
 end
 function M.occludes(w, a, cam)
 	local t = M.enter(w, a.x, a.z, cam.x - a.x, cam.z - a.z, 1.18)
-	return t ~= nil and 0.55 + (cam.y - 0.55) * t < w.h + 0.22
+	if t ~= nil and 0.55 + (cam.y - 0.55) * t < w.h + 0.22 then
+		return true
+	end
+	if a.mode == 3 then
+		-- The sightline behind the player is offset from the body-to-camera path.
+		local x, z = M.axes(a)
+		local back = (a.x - cam.x) * x + (a.z - cam.z) * z
+		local f = M.enter(w, cam.x, cam.z, x * back, z * back, 0.14)
+		return f ~= nil and cam.y - f * back * math.tan(cam.pitch) < w.h + 0.22
+	end
+	return false
 end
 return M
