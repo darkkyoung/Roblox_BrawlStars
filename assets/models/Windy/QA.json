@@ -1,0 +1,44 @@
+{
+  "meshes": 98,
+  "materials": 16,
+  "base_polygons": 26770,
+  "viewport_triangles": 230924,
+  "uv": 98,
+  "non_manifold": {},
+  "non_manifold_final": {},
+  "maps": {
+    "Hide.png": [
+      [
+        512,
+        512
+      ],
+      true
+    ],
+    "RibKnit.png": [
+      [
+        512,
+        512
+      ],
+      true
+    ],
+    "Suede.png": [
+      [
+        512,
+        512
+      ],
+      true
+    ],
+    "Twill.png": [
+      [
+        512,
+        512
+      ],
+      true
+    ]
+  },
+  "unpacked_libraries": 0,
+  "height": 4.311164386570454,
+  "components": [
+    98
+  ]
+}
