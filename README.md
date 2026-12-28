@@ -1,5 +1,15 @@
 # PILLAMENT · Parcel Rush
 
+## Phase 3 · 윈디 v2와 공기탄 발사기 v0.4.1
+
+**[ParcelRush-Phase3-Windy-v0.4.1.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase3-Windy-v0.4.1.rbxl)** · [모델과 실행 방법](phase3/v041/README.md) · [WindyV2_Air.blend](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/phase3/v041/art/WindyV2_Air.blend)
+
+Studio에서 **F5**로 플레이하고 **1 / 2 / 3**으로 카메라를 바꿔 보세요. 윈디의 외형, 툰 음영과 무기를 교체했습니다. 전투 규칙과 카메라 조작은 v0.4.0과 같습니다.
+
+![윈디 v2 게임용 메시를 사용한 Blender 렌더](phase3/v041/art/WindyV2_Combat.jpg)
+
+---
+
 ## Phase 3 · 윈디 전투 테스트 v0.4.0
 
 **[ParcelRush-Phase3-Windy-v0.4.0.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase3-Windy-v0.4.0.rbxl)** · [실행 방법과 모델 정보](phase3/README.md) · [Windy_Game.blend](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/phase3/art/Windy_Game.blend)
