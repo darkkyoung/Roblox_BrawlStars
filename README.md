@@ -1,5 +1,13 @@
 # PILLAMENT · Parcel Rush
 
+## Phase 3 · 윈디 전투 테스트 v0.4.0
+
+**[ParcelRush-Phase3-Windy-v0.4.0.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase3-Windy-v0.4.0.rbxl)** · [실행 방법과 모델 정보](phase3/README.md) · [Windy_Game.blend](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/phase3/art/Windy_Game.blend)
+
+Studio에서 **F5**로 플레이한 뒤 **3**을 눌러 윈디의 달리기와 상하 조준을 확인하세요. 기존 훈련용 봇과 전투 규칙을 유지하고 플레이어를 텍스처와 7개 동작이 적용된 윈디로 교체했습니다. 이전 버전은 아래에서 계속 받을 수 있습니다.
+
+---
+
 ## Phase 2 · 일반 3인칭 상하 사격 v0.3.2
 
 **[ParcelRush-Phase2-v0.3.2.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase2-v0.3.2.rbxl)** · [현재 조작법과 테스트 방법](phase2/README.md)
