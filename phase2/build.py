@@ -7,7 +7,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT.parent / "builds" / "ParcelRush-Phase2-v0.3.1.rbxl"
+OUT = ROOT.parent / "builds" / "ParcelRush-Phase2-v0.3.2.rbxl"
 
 
 def property_node(parent, kind, name, value=None):

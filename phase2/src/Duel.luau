@@ -1,6 +1,7 @@
 -- A single-client practice simulation. All views share projectile speed, collision and damage.
 local M = if script then require(script.Parent.Motion) else require("./Motion")
 local N = if script then require(script.Parent.Pursuit) else require("./Pursuit")
+local B = if script then require(script.Parent.Ballistics) else require("./Ballistics")
 local D = {}
 D.__index = D
 D.stepTime = 1 / 60
@@ -83,15 +84,33 @@ function D:trace(x, z, dx, dz, r, target)
 	end
 	return 1, "range"
 end
+function D:aim()
+	local a = self.player
+	-- Aspect only changes the top-down pose, not the shoulder center ray.
+	return B.aim(self.map, self.bot, a, M.camera(a, 1), D.range)
+end
 function D:guide()
 	local a = self.player
-	local yaw = M.bearing(a)
+	if a.mode == 3 then
+		local x, y, z, focus = self:aim()
+		local t, kind =
+			B.trace(self.map, self.bot, a.x, 2, a.z, x * D.range, y * D.range, z * D.range, 0.36, false)
+		local d = t * D.range
+		return a.x + x * d,
+			a.z + z * d,
+			kind,
+			math.atan2(x, -z),
+			math.asin(y),
+			d,
+			focus == "hit" and kind == "wall"
+	end
+	local yaw = a.yaw
 	local dx, dz = math.sin(yaw) * D.range, -math.cos(yaw) * D.range
 	local t, kind = self:trace(a.x, a.z, dx, dz, 0.36, self.bot)
-	return a.x + dx * t, a.z + dz * t, kind
+	return a.x + dx * t, a.z + dz * t, kind, yaw, 0, D.range * t, false
 end
-function D:event(k, x, z, enemy, big, amount)
-	table.insert(self.events, { kind = k, x = x, z = z, enemy = enemy, big = big, amount = amount })
+function D:event(k, x, z, enemy, big, amount, y)
+	table.insert(self.events, { kind = k, x = x, y = y or 2, z = z, enemy = enemy, big = big, amount = amount })
 end
 function D:fire(enemy, big)
 	local a = enemy and self.bot or self.player
@@ -111,11 +130,17 @@ function D:fire(enemy, big)
 	if not enemy then
 		self.stats[mode].shots += 1
 	end
-	local yaw = M.bearing(a)
-	local x, z = math.sin(yaw), -math.cos(yaw)
+	local spatial = not enemy and mode == 3
+	local x, y, z = math.sin(a.yaw), 0, -math.cos(a.yaw)
+	if spatial then
+		x, y, z = self:aim()
+	end
 	local speed = enemy and 41 or big and 80 or 62
 	table.insert(self.shots, {
 		x = a.x,
+		y = 2,
+		dy = y,
+		spatial = spatial,
 		z = a.z,
 		dx = x,
 		dz = z,
@@ -127,7 +152,12 @@ function D:fire(enemy, big)
 		big = big,
 		mode = mode,
 	})
-	self:event("muzzle", a.x + x * 1.28, a.z + z * 1.28, enemy, big)
+	local barrel = 1.28
+	if spatial then
+		local clearance = B.trace(self.map, self.bot, a.x, 2, a.z, x * 1.67, y * 1.67, z * 1.67, 0, false)
+		barrel = 1.67 * clearance
+	end
+	self:event("muzzle", a.x + x * barrel, a.z + z * barrel, enemy, big, nil, 2 + y * barrel)
 	return true
 end
 local function recharge(a, dt, enemy)
@@ -152,7 +182,14 @@ local function projectiles(s, dt)
 		local target = shot.enemy and p or b
 		local step = math.min(shot.left, shot.speed * dt)
 		local dx, dz = shot.dx * step, shot.dz * step
-		local t, kind = s:trace(shot.x, shot.z, dx, dz, shot.r, target)
+		local t, kind
+		if shot.spatial then
+			local dy = shot.dy * step
+			t, kind = B.trace(s.map, target, shot.x, shot.y, shot.z, dx, dy, dz, shot.r, false)
+			shot.y += dy * t
+		else
+			t, kind = s:trace(shot.x, shot.z, dx, dz, shot.r, target)
+		end
 		shot.x += t * dx
 		shot.z += t * dz
 		shot.left -= step
@@ -184,9 +221,9 @@ local function projectiles(s, dt)
 					p.energy = math.min(100, p.energy + 15)
 				end
 			end
-			s:event("hit", shot.x, shot.z, shot.enemy, shot.big, amount)
-		elseif kind == "wall" then
-			s:event("wall", shot.x, shot.z, shot.enemy, shot.big)
+			s:event("hit", shot.x, shot.z, shot.enemy, shot.big, amount, shot.y)
+		elseif kind == "wall" or kind == "floor" then
+			s:event("wall", shot.x, shot.z, shot.enemy, shot.big, nil, shot.y)
 		end
 	end
 	if p.hp <= 0 or b.hp <= 0 then

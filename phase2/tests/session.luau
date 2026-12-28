@@ -55,7 +55,7 @@ else
 	assert(hud.screen.Enabled)
 end
 assert(actor.tilt ~= 0)
-local last = M.bearing(actor)
+local _, _, _, last = duel:guide()
 press("V")
 draw()
 assert(actor.mode == 1 and actor.yaw == last and not hud.sight.Enabled)
@@ -154,4 +154,31 @@ draw()
 input.InputEnded:fire(fire)
 draw(14)
 assert(duel.bot.hp == 98 and duel.stats[3].hits == 1)
+-- Verify the actual desktop/touch handlers rotate the barrel, not just the view.
+for _, sign in { -1, 1 } do
+	press("R")
+	draw()
+	input.InputBegan:fire(fire, false)
+	if testTouch then
+		fire.Delta = vec(0, sign * 140)
+		input.InputChanged:fire(fire)
+	else
+		delta = vec(0, sign * 190)
+	end
+	draw()
+	input.InputEnded:fire(fire)
+	delta = vec()
+	local q = duel.shots[1]
+	assert(q.spatial and q.dy * sign < 0)
+	assert((dummy.lamp.Position.Y - 2) * sign < 0)
+	assert(math.abs(dummy.bolts[1].Position.Y - q.y) < 1e-5)
+	local vx, vy, vz, _, d = duel:aim()
+	local line = cam:ViewportPointToRay(640, 360)
+	local goal = vec(actor.x + vx * d, 2 + vy * d, actor.z + vz * d)
+	assert((line.Origin + line.Direction * (goal - line.Origin).Magnitude - goal).Magnitude < 1e-4)
+	press("Two")
+	draw(50)
+	assert(duel.bot.hp == 120)
+	press("Three")
+end
 print("Client OK", testTouch and "touch" or "desktop")

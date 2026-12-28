@@ -84,6 +84,7 @@ function P.create(enemy)
 		root = parent,
 	}
 	local gun = part(body, cyl, dark, 0, 2, -1.15, 1.04, 0.62, 0.62, rot(0, math.pi / 2, 0))
+	rig.gun = gun
 	gun.CastShadow = false
 	rig.lamp = part(body, ball, white, 0, 2, -1.67, 0.44, 0.44, 0.44)
 	rig.lamp.Material = Enum.Material.Neon
@@ -128,7 +129,7 @@ function P.create(enemy)
 	rig.bolts, rig.sparks = {}, {}
 	return rig
 end
-function P.draw(p, a, x, z, blocked, bearing)
+function P.draw(p, a, x, z, blocked, bearing, elevation)
 	local stride = math.min(1, a.speed / 16) * math.sin(a.walk)
 	local color = Color3.fromHex
 	p.cap.Color = color(a.flash > 0 and white or a.wind > 0 and "FFCD27" or p.paint)
@@ -136,7 +137,14 @@ function P.draw(p, a, x, z, blocked, bearing)
 	p.visor.Color = color(a.wind > 0 and "FF4F14" or p.enemy and "FFE7CA" or "83E8EA")
 	local root = cf(a.x, a.hp > 0 and 0 or -10, a.z) * rot(0, -(bearing or a.yaw), 0)
 	p.base:PivotTo(root)
-	p.body:PivotTo(root * cf(0, 0.08 * math.abs(stride), a.kick * 2.25))
+	local bodyPose = root * cf(0, 0.08 * math.abs(stride), a.kick * 2.25)
+	p.body:PivotTo(bodyPose)
+	if not p.enemy and (a.mode == 3 or p.wasShoulder) then
+		p.wasShoulder = a.mode == 3
+		local pivot = if a.mode == 3 then root * cf(0, 2, 0) * rot(elevation, 0, 0) else bodyPose * cf(0, 2, 0)
+		p.gun.CFrame = pivot * cf(0, 0, -1.15) * rot(0, math.pi / 2, 0)
+		p.lamp.CFrame = pivot * cf(0, 0, -1.67)
+	end
 	for i, leg in p.feet do
 		local vstep = stride * (i == 1 and 1 or -1)
 		leg:PivotTo(root * cf(0, 0.28 * math.max(0, vstep), 0.43 * vstep))
@@ -191,7 +199,7 @@ function P.effects(rig, s, dt)
 		b.Transparency = 0
 		b.Color = Color3.fromHex(q.enemy and "FF344E" or q.big and "FFB521" or "22E6FF")
 		b.Size = v(q.r * 2, q.r * 2, q.r * 2)
-		b.CFrame = cf(q.x, 2, q.z)
+		b.CFrame = cf(q.x, q.y, q.z)
 	end
 	for i = #s.shots + 1, #rig.bolts do
 		rig.bolts[i].Transparency = 1
@@ -211,7 +219,7 @@ function P.effects(rig, s, dt)
 		fx.span = e.kind == "ko" and 0.42 or e.kind == "muzzle" and 0.09 or 0.17
 		fx.life = fx.span
 		fx.max = e.kind == "ko" and 6 or e.kind == "hit" and 2.25 or 1.1
-		fx.part.CFrame = cf(e.x, 2, e.z)
+		fx.part.CFrame = cf(e.x, e.y, e.z)
 		fx.part.Color =
 			Color3.fromHex(e.kind == "wall" and white or e.enemy and "FF4861" or e.big and "FFD040" or "59F7ED")
 	end

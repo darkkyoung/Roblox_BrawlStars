@@ -26,9 +26,9 @@ function M.new(map, mode)
 		walk = 0,
 	}
 end
-function M.view(a, n)
+function M.view(a, n, bearing)
 	if n ~= a.mode then
-		a.yaw = M.bearing(a)
+		a.yaw = bearing or a.yaw
 		a.mode = n
 		a.tilt = 0
 	end
@@ -51,16 +51,6 @@ function M.face(a, x, z)
 end
 function M.lookYaw(a)
 	return if a.mode == 3 then a.yaw - toe else a.yaw
-end
--- Only the distance to the horizontal battle plane affects parallax.
--- No bot positions or target attraction are used.
-function M.bearing(a)
-	if a.mode ~= 3 or a.tilt == 0 then
-		return a.yaw
-	end
-	local pitch = rad(neutral + a.tilt)
-	local depth = clamp(lift / math.max(0.001, sin(pitch)), 2.2, 46)
-	return M.lookYaw(a) + math.atan2(shoulder, depth)
 end
 function M.axes(a)
 	if a.mode == 1 then

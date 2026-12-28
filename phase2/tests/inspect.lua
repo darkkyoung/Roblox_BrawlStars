@@ -1,4 +1,4 @@
-local place = fs.read("../builds/ParcelRush-Phase2-v0.3.1.rbxl", "rbxl")
+local place = fs.read("../builds/ParcelRush-Phase2-v0.3.2.rbxl", "rbxl")
 local function child(a, s)
 	return assert(a:FindFirstChild(s), s .. " missing")
 end
@@ -12,7 +12,7 @@ local course = child(child(place, "Workspace"), "TestCourse")
 local scripts = child(child(child(place, "StarterPlayer"), "StarterPlayerScripts"), "Phase2")
 check(child(place, "ServerScriptService"), "Setup", "Script", "Setup.server.luau")
 check(scripts, "Play", "LocalScript", "src/Play.client.luau")
-for _, name in ipairs({ "Panel", "Proxy", "Motion", "Layout", "Duel", "Pursuit" }) do
+for _, name in ipairs({ "Panel", "Proxy", "Motion", "Layout", "Duel", "Ballistics", "Pursuit" }) do
 	check(scripts, name, "ModuleScript", "src/" .. name .. ".luau")
 end
 local count = 0
@@ -27,4 +27,4 @@ for i = 1, 18 do
 	local w = child(course, string.format("W%02d", i))
 	assert(#w:GetChildren() == (i <= 14 and 6 or 4))
 end
-print("Place OK: 8 scripts matched, 18 wall groups, " .. count .. " static parts")
+print("Place OK: 9 scripts matched, 18 wall groups, " .. count .. " static parts")

@@ -64,12 +64,12 @@ local function makeSight(gui)
 	local warning = label(center, "총구 막힘", 0, 108, 22, 14, "FFB362")
 	warning.Position = xy(-54, 23)
 	warning.TextStrokeTransparency = 0.12
-	local function update(enabled, a, kind, reach, hit)
+	local function update(enabled, a, kind, reach, hit, blocked)
 		layer.Enabled = enabled
 		if not enabled then
 			return
 		end
-		local close = kind == "wall" and reach < 5
+		local close = blocked or (kind == "wall" and reach < 5)
 		local tint = rgb(if close then "FFA149" elseif kind == "hit" then mint else snow)
 		dot.BackgroundColor3 = tint
 		warning.Visible = close
@@ -243,7 +243,7 @@ function Panel.create(gui, touch, names, selectView, reset, compare, erase, spec
 		thumb = thumb,
 		safe = safe,
 		sight = sight,
-		update = function(duel, comparing, kind, reach, lookYaw)
+		update = function(duel, comparing, kind, reach, lookYaw, blocked)
 			local a, b = duel.player, duel.bot
 			local mode = a.mode
 			updateSight(
@@ -251,7 +251,8 @@ function Panel.create(gui, touch, names, selectView, reset, compare, erase, spec
 				a,
 				kind,
 				reach,
-				duel.hitmark
+				duel.hitmark,
+				blocked
 			)
 			for i, control in controls do
 				control.BackgroundColor3 = rgb(i == mode and mint or "263D50")
@@ -299,7 +300,7 @@ function Panel.create(gui, touch, names, selectView, reset, compare, erase, spec
 			local behind = mode ~= 1 and math.cos(angle) < 0.5
 			if duel.phase == "ready" and mode == 3 then
 				hint.Text = touch and "오른쪽 드래그로 중앙 조준 및 연사    ·    왼쪽 이동"
-					or "마우스 중앙 조준     WASD 이동     좌클릭 연사     E 펄스     B 기록"
+					or "마우스 상하좌우 조준     WASD 이동     좌클릭 연사     E 펄스     B 기록"
 			elseif duel.phase == "ready" then
 				hint.Text = touch and "왼쪽으로 이동하거나 오른쪽을 눌러 발사하면 시작"
 					or "WASD 이동 또는 좌클릭 발사로 시작     ·     V 시점 전환     B 기록"

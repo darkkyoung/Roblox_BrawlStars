@@ -1,8 +1,16 @@
 # PILLAMENT · Parcel Rush
 
+## Phase 2 · 일반 3인칭 상하 사격 v0.3.2
+
+**[ParcelRush-Phase2-v0.3.2.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase2-v0.3.2.rbxl)** · [현재 조작법과 테스트 방법](phase2/README.md)
+
+Studio에서 **F5 → 3**을 누르세요. 마우스로 목표 높이를 정하고 좌클릭으로 기본탄을, E 또는 우클릭으로 충전된 펄스를 발사합니다. 1번 탑다운과 2번 높은 3인칭은 이전과 동일합니다.
+
+---
+
 ## Phase 2 · 어깨 너머 조준 v0.3.1
 
-**[ParcelRush-Phase2-v0.3.1.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase2-v0.3.1.rbxl)** · [전후 구도 비교](phase2/previews/Shoulder-v0.3.1.jpg) · [현재 조작법](phase2/README.md)
+**[ParcelRush-Phase2-v0.3.1.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase2-v0.3.1.rbxl)** · [전후 구도 비교](phase2/previews/Shoulder-v0.3.1.jpg) · [v0.3.1 조작법](https://github.com/darkkyoung/Roblox_BrawlStars/blob/358db4d49b0844c372e5f88ff3e3b5f934e72711/phase2/README.md)
 
 Studio에서 **F5 → 3**을 누르세요. 일반 3인칭을 오른쪽 어깨 시점으로 바꿨습니다. 화면 중앙에 봇을 두고 A와 D로 이동하며 좌클릭으로 발사해 보세요. 1번 탑다운과 2번 높은 3인칭은 그대로입니다.
 

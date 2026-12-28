@@ -14,6 +14,7 @@ local touch = Input.TouchEnabled and not Input.MouseEnabled
 local K, U = Enum.KeyCode, Enum.UserInputType
 local pos = Vector2.new
 folder:WaitForChild("Pursuit")
+folder:WaitForChild("Ballistics")
 local D = require(folder:WaitForChild("Duel"))
 local duel = D.new(L)
 local actor = duel.player
@@ -67,7 +68,8 @@ local function choose(n)
 	if comparing or n == actor.mode then
 		return
 	end
-	M.view(actor, n)
+	local _, _, _, bearing = duel:guide()
+	M.view(actor, n, bearing)
 	point = nil
 	mouseMark = nil
 	if looking then
@@ -283,8 +285,8 @@ local function frame(dt)
 		end
 	end
 	local p = applyCamera(cam)
-	local gx, gz, kind = duel:guide()
-	P.draw(dummy, actor, gx, gz, kind, M.bearing(actor))
+	local gx, gz, kind, bearing, elevation, reach, blocked = duel:guide()
+	P.draw(dummy, actor, gx, gz, kind, bearing, elevation)
 	P.draw(botRig, duel.bot)
 	P.effects(dummy, duel, active and dt or 0)
 	for i, w in L.walls do
@@ -297,8 +299,7 @@ local function frame(dt)
 			row.fade = fade
 		end
 	end
-	local reach = math.sqrt((gx - actor.x) ^ 2 + (gz - actor.z) ^ 2)
-	hud.update(duel, comparing, kind, reach, p.yaw)
+	hud.update(duel, comparing, kind, reach, p.yaw, blocked)
 end
 Run:BindToRenderStep("Phase2View", Enum.RenderPriority.Camera.Value + 1, frame)
 game:GetService("ReplicatedFirst"):RemoveDefaultLoadingScreen()

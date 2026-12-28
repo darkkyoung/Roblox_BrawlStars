@@ -12,7 +12,7 @@ def read(file):
 
 
 parts = [read(base.parent / "tests" / "host.luau"), read(base / "Setup.server.luau")]
-for name in ["Layout", "Motion", "Pursuit", "Duel", "Panel", "Proxy"]:
+for name in ["Layout", "Motion", "Ballistics", "Pursuit", "Duel", "Panel", "Proxy"]:
     parts.append(f'loaders[new("ModuleScript","{name}",client)]=function(script)')
     parts.append(read(source / (name + ".luau")))
     parts.append("end")
