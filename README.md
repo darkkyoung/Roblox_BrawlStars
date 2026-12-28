@@ -1,3 +1,13 @@
+# PILLAMENT · Parcel Rush
+
+## Phase 1 · 카메라와 이동 v0.2
+
+**[조작 테스트판 RBXL 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase1-v0.2.rbxl)** · [세 시점 미리보기와 테스트 방법](phase1/README.md) · [개발 로드맵](docs/DEVELOPMENT_ROADMAP.md)
+
+Studio에서 **Play (F5)** 를 누르면 곧바로 시작합니다. WASD와 마우스로 이동·조준하고, 1·2·3이나 V로 시점을 바꿉니다. R은 현재 시점에서 출발점으로 돌아가는 키입니다. 이번 단계는 1인용 이동과 시점 비교에 집중합니다.
+
+---
+
 # PILLAMENT · Parcel Rush v0.1
 
 장난감 배송단의 3D 아레나 게임입니다. 한 경기에서 탑다운, 높은 3인칭, 일반 3인칭을 자유롭게 바꿀 수 있습니다. 전장과 캐릭터, UI를 Roblox 기본 부품과 Luau로 구성했습니다.
