@@ -1,5 +1,13 @@
 # PILLAMENT · Parcel Rush
 
+## Phase 2 · 봇 1대1 전투 v0.3
+
+**[ParcelRush-Phase2-v0.3.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase2-v0.3.rbxl)** · [조작법과 시점 비교 방법](phase2/README.md)
+
+Roblox Studio에서 **Play (F5)** 를 누르세요. WASD로 이동하고 좌클릭으로 연사합니다. E는 충전식 펄스입니다. 전투 중 1·2·3 또는 V로 시점을 바꾸고, R로 같은 조건에서 다시 시작하세요. B를 누르면 전투가 멈추고 시점별 명중률과 피해량을 비교할 수 있습니다.
+
+---
+
 ## Phase 1 · 카메라와 이동 v0.2
 
 **[조작 테스트판 RBXL 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase1-v0.2.rbxl)** · [세 시점 미리보기와 테스트 방법](phase1/README.md) · [개발 로드맵](docs/DEVELOPMENT_ROADMAP.md)
