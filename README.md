@@ -1,5 +1,13 @@
 # PILLAMENT · Parcel Rush
 
+## Phase 2 · 65° 전투 실험실 v0.6.0
+
+**[ParcelRush-CombatLab-v0.6.0.rbxl 바로 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-CombatLab-v0.6.0.rbxl)** · [조작법과 테스트 순서](rush6/README.md) · [전장 미리보기](rush6/Court65.jpg)
+
+Studio에서 **F5**로 시작한다. **T** 훈련 5종, **G** 봇 난이도, **E** 돌풍 펄스, **R** 재시작, **B** 기록과 수치 조정. 21 × 33타일 전장에서 혼자 플레이하는 훈련용 빌드다. 시점 전환은 아래 v0.5.0에서 계속 비교할 수 있다.
+
+---
+
 ## 새 Phase 1 · 탑다운 전투 실험실 v0.5.0
 
 **[ParcelRush-CombatLab-v0.5.0.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-CombatLab-v0.5.0.rbxl)** · [조작법과 전투 규칙](combat/README.md) · [네 각도 비교 렌더](combat/Angles.jpg)

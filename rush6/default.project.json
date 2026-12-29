@@ -1,0 +1,29 @@
+{
+  "name": "Parcel Rush - Combat Lab v0.6.0",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {"StreamingEnabled": false},
+      "TestCourse": {"$path": "TestCourse.rbxmx"}
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Brightness": 2.1, "ClockTime": 14.4, "GlobalShadows": true,
+        "Ambient": [0.42,0.45,0.50], "OutdoorAmbient": [0.62,0.66,0.70]
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Setup": {"$path": "Setup.server.luau"}
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "CombatLab": {"$path": "src"}
+      }
+    }
+  }
+}
