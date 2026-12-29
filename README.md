@@ -1,5 +1,13 @@
 # PILLAMENT · Parcel Rush
 
+## Crystal Yard · 3대3 젬 그랩 v0.8.1
+
+**[ParcelRush-CrystalYard-v0.8.1.rbxl 바로 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-CrystalYard-v0.8.1.rbxl)** · [조작과 검증](rush81/README.md)
+
+Studio에서 **F5**로 시작한다. **Z**로 67° 쿼터뷰 확대와 전체 보기를 전환한다. **C** 역할 교체, **R** 궁극기, **M** 기존 1대1 훈련. 중앙 젬을 10개 이상 모아 15초간 앞서면 승리한다.
+
+---
+
 ## Phase 3 · 3대3 팀 전투 v0.7.0
 
 **[ParcelRush-CombatLab-v0.7.0.rbxl 바로 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-CombatLab-v0.7.0.rbxl)** · [조작, 캐릭터 수치, 멀티 테스트와 검증](rush70/README.md)
