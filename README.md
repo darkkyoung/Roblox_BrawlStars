@@ -1,5 +1,13 @@
 # PILLAMENT · Parcel Rush
 
+## 새 Phase 1 · 탑다운 전투 실험실 v0.5.0
+
+**[ParcelRush-CombatLab-v0.5.0.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-CombatLab-v0.5.0.rbxl)** · [조작법과 전투 규칙](combat/README.md) · [네 각도 비교 렌더](combat/Angles.jpg)
+
+Studio에서 F5를 누르고 **1~4**로 60°, 65°, 70°, 75°를 즉시 전환하세요. **T**로 고정 표적, 이동 표적, 전투 봇을 바꾸고 **B**에서 각도별 기록과 전투 수치 조정을 확인할 수 있습니다. 기본 파츠로 만든 훈련용 윈디를 사용합니다.
+
+---
+
 ## Phase 3 · 윈디 v2와 공기탄 발사기 v0.4.1
 
 **[ParcelRush-Phase3-Windy-v0.4.1.rbxl 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-Phase3-Windy-v0.4.1.rbxl)** · [모델과 실행 방법](phase3/v041/README.md) · [WindyV2_Air.blend](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/phase3/v041/art/WindyV2_Air.blend)
