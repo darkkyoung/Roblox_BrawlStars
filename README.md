@@ -1,5 +1,13 @@
 # PILLAMENT · Parcel Rush
 
+## Phase 2 · 시점과 전투 HUD v0.6.1
+
+**[ParcelRush-CombatLab-v0.6.1.rbxl 바로 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-CombatLab-v0.6.1.rbxl)** · [조작과 검증](rush61/README.md) · [전장과 HUD 미리보기](rush61/Court60.jpg)
+
+Studio에서 **F5**로 시작한다. **R** 궁극기, **Y** 재시작, **T** 훈련 전환, **G** 난이도, **B** 기록. 60° 고정 카메라, 머리 위 체력·탄약, 양쪽 하단 조작부를 적용했다. 이전 빌드의 전투 규칙과 21 × 33타일 판정은 그대로다.
+
+---
+
 ## Phase 2 · 65° 전투 실험실 v0.6.0
 
 **[ParcelRush-CombatLab-v0.6.0.rbxl 바로 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-CombatLab-v0.6.0.rbxl)** · [조작법과 테스트 순서](rush6/README.md) · [전장 미리보기](rush6/Court65.jpg)
