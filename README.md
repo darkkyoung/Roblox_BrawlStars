@@ -1,5 +1,13 @@
 # PILLAMENT · Parcel Rush
 
+## Phase 3 · 3대3 팀 전투 v0.7.0
+
+**[ParcelRush-CombatLab-v0.7.0.rbxl 바로 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-CombatLab-v0.7.0.rbxl)** · [조작, 캐릭터 수치, 멀티 테스트와 검증](rush70/README.md)
+
+Studio에서 **F5**로 실행하면 윈디와 봇 5명으로 시작한다. **C** 캐릭터 교체, **R** 궁극기, **B** 기록 및 단독 수치 조정, **M** 기존 1대1 전환. 같은 서버에서 최대 6명이 한 전장에 참가할 수 있다.
+
+---
+
 ## Phase 2 · 시점과 전투 HUD v0.6.1
 
 **[ParcelRush-CombatLab-v0.6.1.rbxl 바로 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-CombatLab-v0.6.1.rbxl)** · [조작과 검증](rush61/README.md) · [전장과 HUD 미리보기](rush61/Court60.jpg)
