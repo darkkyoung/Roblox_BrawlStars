@@ -1,0 +1,91 @@
+{
+  "name": "Parcel Rush - Crystal Yard v0.8.2",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {
+        "StreamingEnabled": false
+      },
+      "CrystalYard": {
+        "$path": "CrystalYard.rbxmx"
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Brightness": 1.65,
+        "ExposureCompensation": -0.18,
+        "ClockTime": 14.4,
+        "GlobalShadows": true,
+        "Ambient": [
+          0.42,
+          0.45,
+          0.5
+        ],
+        "OutdoorAmbient": [
+          0.62,
+          0.66,
+          0.7
+        ]
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Setup": {
+        "$path": "Setup.server.luau"
+      },
+      "Simulation": {
+        "$className": "Folder",
+        "Tuning": {
+          "$path": "src/Tuning.luau"
+        },
+        "Motion": {
+          "$path": "src/Motion.luau"
+        },
+        "Layout": {
+          "$path": "src/Layout.luau"
+        },
+        "Pursuit": {
+          "$path": "src/Pursuit.luau"
+        },
+        "Duel": {
+          "$path": "src/Duel.luau"
+        },
+        "Roles": {
+          "$path": "src/Roles.luau"
+        },
+        "Squad": {
+          "$path": "src/Squad.luau"
+        },
+        "Yard": {
+          "$path": "src/Yard.luau"
+        },
+        "Gems": {
+          "$path": "src/Gems.luau"
+        }
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "CombatLab": {
+          "$path": "src"
+        }
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Rush": {
+        "$className": "Folder",
+        "Link": {
+          "$className": "RemoteEvent"
+        }
+      },
+      "TestCourse": {
+        "$path": "TestCourse.rbxmx"
+      }
+    }
+  }
+}

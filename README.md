@@ -1,5 +1,13 @@
 # PILLAMENT · Parcel Rush
 
+## Crystal Yard · 3대3 젬 그랩 v0.8.2
+
+**[ParcelRush-CrystalYard-v0.8.2.rbxl 바로 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-CrystalYard-v0.8.2.rbxl)** · [시야 설정과 맵 안내](rush82/README.md)
+
+Studio에서 **F5**로 시작한다. 오른쪽 위 **시야 설정** 또는 **K**로 보이는 범위와 각도를 바로 조절한다. **Z**로 내 설정 → 확대 → 전체를 순환한다. 6 stud 타일, 한 칸 너비의 캐릭터, 공격별 잔상과 블렌더 맵을 적용했다. 메시를 만들 수 없는 환경에서는 내장 파츠가 표시된다.
+
+---
+
 ## Crystal Yard · 3대3 젬 그랩 v0.8.1
 
 **[ParcelRush-CrystalYard-v0.8.1.rbxl 바로 다운로드](https://github.com/darkkyoung/Roblox_BrawlStars/raw/refs/heads/main/builds/ParcelRush-CrystalYard-v0.8.1.rbxl)** · [조작과 검증](rush81/README.md)
